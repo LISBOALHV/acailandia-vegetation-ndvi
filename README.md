@@ -41,7 +41,7 @@ CHIRPS     ->  monthly rainfall                    anomalies + rainfall correlat
 ## Repository structure
 
 ```
-gee/01_modis_ndvi_evi_by_landcover.js   Builds masks and exports the time series (CSV)
+gee/01-modis-ndvi-evi-by-landcover.js   Builds masks and exports the time series (CSV)
 python/analysis.py                      Seasonality, rainfall response, trends and BEAST
 data/                                   Place the exported CSVs here
 ```
