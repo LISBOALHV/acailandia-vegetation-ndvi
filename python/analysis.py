@@ -1,9 +1,9 @@
 """
 Acailandia (MA): seasonality, drought response and trends of NDVI/EVI.
 
-EN: Input = CSVs exported by gee/01_modis_ndvi_evi_by_landcover.js,
+EN: Input = CSVs exported by gee/01-modis-ndvi-evi-by-landcover.js,
     placed in data/. Outputs tables and figures in results/.
-PT: Entrada = CSVs exportados pelo gee/01_modis_ndvi_evi_by_landcover.js,
+PT: Entrada = CSVs exportados pelo gee/01-modis-ndvi-evi-by-landcover.js,
     colocados em data/. Saidas: tabelas e figuras em results/.
 
 Steps / Etapas:
@@ -40,12 +40,12 @@ COLORS = {"forest": "#1a7f37", "pasture": "#c9a227", "eucalyptus": "#e69f00"}
 
 
 def load() -> tuple[pd.DataFrame, pd.DataFrame]:
-    veg = pd.read_csv(DATA / "acailandia_mod13q1_by_cover.csv", parse_dates=["date"])
+    veg = pd.read_csv(DATA / "acailandia-mod13q1-by-cover.csv", parse_dates=["date"])
     veg = veg.dropna(subset=["ndvi"])
     veg["month"] = veg["date"].dt.to_period("M").dt.to_timestamp()
     monthly = (veg.groupby(["cover", "month"])[["ndvi", "evi"]]
                .mean().reset_index())
-    rain = pd.read_csv(DATA / "acailandia_chirps_monthly.csv")
+    rain = pd.read_csv(DATA / "acailandia-chirps-monthly.csv")
     rain["month"] = pd.to_datetime(rain["month"] + "-01")
     return monthly, rain
 
@@ -145,19 +145,19 @@ def plot_series(monthly: pd.DataFrame, rain: pd.DataFrame) -> None:
     ax2.grid(alpha=0.3)
     fig.suptitle("Açailândia (MA): NDVI by land cover and CHIRPS rainfall, 2001-2024")
     fig.tight_layout()
-    fig.savefig(OUT / "ndvi_series_rain.png")
+    fig.savefig(OUT / "ndvi-series-rain.png")
 
 
 def main() -> None:
     monthly, rain = load()
-    seasonal_metrics(monthly).to_csv(OUT / "seasonal_metrics.csv", index=False)
+    seasonal_metrics(monthly).to_csv(OUT / "seasonal-metrics.csv", index=False)
     anom = anomalies(monthly)
-    anom.to_csv(OUT / "monthly_anomalies.csv", index=False)
-    rain_correlation(anom, rain).to_csv(OUT / "rain_correlation_lags.csv", index=False)
-    trends(monthly).to_csv(OUT / "trends_mann_kendall_sen.csv", index=False)
+    anom.to_csv(OUT / "monthly-anomalies.csv", index=False)
+    rain_correlation(anom, rain).to_csv(OUT / "rain-correlation-lags.csv", index=False)
+    trends(monthly).to_csv(OUT / "trends-mann-kendall-sen.csv", index=False)
     beast = beast_breaks(monthly)
     if not beast.empty:
-        beast.to_csv(OUT / "beast_breakpoints.csv", index=False)
+        beast.to_csv(OUT / "beast-breakpoints.csv", index=False)
     plot_series(monthly, rain)
     print(f"Done / Pronto: results in {OUT}")
 
